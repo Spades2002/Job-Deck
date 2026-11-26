@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Blackish neutral greys replace the default blue-tinted slate; blue stays the accent. */
+@theme {
+  --color-slate-50: #f6f7f8;
+  --color-slate-100: #ececee;
+  --color-slate-200: #d9dade;
+  --color-slate-300: #b9bbc2;
+  --color-slate-400: #8d9099;
+  --color-slate-500: #6b6e78;
+  --color-slate-600: #4d5059;
+  --color-slate-700: #34363d;
+  --color-slate-800: #232529;
+  --color-slate-900: #16171a;
+  --color-slate-950: #0c0d0f;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .font-mono, code, pre, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Dark mode: cards and panels get a soft blue outline, like the orange outlines in JobOps. */
+.dark .rounded-xl.border,
+.dark .rounded-2xl.border {
+  border-color: rgb(59 130 246 / 0.35);
+}
+.dark .rounded-xl.border:hover,
+.dark .rounded-2xl.border:hover {
+  border-color: rgb(96 165 250 / 0.6);
+}

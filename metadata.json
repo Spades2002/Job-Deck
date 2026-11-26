@@ -1,0 +1,6 @@
+{
+  "name": "JobDeck",
+  "description": "Private job-search workspace with deterministic CV matching, ATS keyword gaps, sponsor checks and editable cover letter templates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

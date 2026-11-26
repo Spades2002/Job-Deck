@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jobdeck
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jobdeck_local_pg}
+      POSTGRES_DB: jobdeck
+    volumes:
+      - jobdeck_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobdeck -d jobdeck"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3010:3010"
+    shm_size: "1gb"
+    # Lets the container reach Ollama running on the host (built in on Docker Desktop, needed on Linux).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgres://jobdeck:jobdeck_local_pg@db:5432/jobdeck}
+      APP_PASSWORD: ${APP_PASSWORD:-}
+      BROWSER_ENABLED: ${BROWSER_ENABLED:-true}
+      ADZUNA_APP_ID: ${ADZUNA_APP_ID:-}
+      ADZUNA_APP_KEY: ${ADZUNA_APP_KEY:-}
+      REED_API_KEY: ${REED_API_KEY:-}
+      JOOBLE_API_KEY: ${JOOBLE_API_KEY:-}
+      PORT: "3010"
+      DISPLAY: ":99"
+      CHROMIUM_PROFILE_DIR: "/data/chromium-profile"
+    volumes:
+      - jobdeck_browser_profile:/data/chromium-profile
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:3010/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+volumes:
+  jobdeck_pgdata:
+  jobdeck_browser_profile:
