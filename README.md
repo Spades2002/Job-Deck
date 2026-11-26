@@ -64,7 +64,7 @@ Only `127.0.0.1:3010` is published to your computer. The database port and the r
 1. **Get the code.**
 
    ```bash
-   git clone https://github.com/Spades2002/JobDeck.git jobdeck
+   git clone https://github.com/Spades2002/Job-Deck.git jobdeck
    cd jobdeck
    ```
 
